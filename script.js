@@ -26,3 +26,42 @@ addCart.forEach((button) => {
     }, 5000);
   });
 });
+
+// slider program code
+
+const slider = document.querySelectorAll(".slider img");
+let sliderIndex = 0;
+let intervalId = null;
+
+document.addEventListener("DOMContentLoaded", initializeSlider);
+function initializeSlider() {
+  if (slider.length > 0) {
+    slider[sliderIndex].classList.add("displaySlide");
+    intervalId = setInterval(nextSlide, 5000);
+  }
+}
+
+function nextSlide() {}
+function showSlide(index) {
+  if (index >= slider.length) {
+    sliderIndex = 0;
+  } else if (index < 0) {
+    sliderIndex = slider.length - 1;
+  }
+  slider.forEach((slide) => {
+    slide.classList.remove("displaySlide");
+  });
+  slider[sliderIndex].classList.add("displaySlide");
+}
+function nextSlide() {
+  sliderIndex++;
+  showSlide(sliderIndex);
+}
+
+const clock = document.getElementById("clock");
+
+function updateClock() {
+  clock.textContent = new Date().toLocaleTimeString();
+}
+setInterval(updateClock);
+
